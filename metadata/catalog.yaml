@@ -1,0 +1,27 @@
+﻿project: casablanca_traffic_congestion
+architecture: medallion_with_sqlite_serving
+privacy_rgpd:
+  contains_pii: false
+  notes: "Données agrégées par axe routier (pas de plaques, visages ni identifiants citoyens)."
+storage_hygiene:
+  sqlite_files:
+    - path: mlflow.db
+      role: tracking_mlflow
+      tracked_in_git: false
+    - path: dashboard.db
+      role: grafana_serving
+      tracked_in_git: false
+  rule: "Ne jamais ouvrir ni éditer les fichiers .db en mode texte dans VS Code."
+tables:
+  - name: traffic_kpis_by_axis
+    layer: gold
+    serving: dashboard.db
+    retention: snapshot_latest_or_windowed
+  - name: analytics_cube_sql
+    layer: gold
+    serving: dashboard.db
+    retention: snapshot_latest_or_windowed
+  - name: ml_model_metrics
+    layer: ml_serving
+    serving: dashboard.db
+    model: rf_congestion_v1
