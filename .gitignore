@@ -1,4 +1,26 @@
-﻿.venv/
+﻿# Environnement & caches Python
+.venv/
+venv/
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Variables d'environnement & secrets
+.env
+
+# Données locales, lakehouse & artefacts lourds
+lakehouse/
+data_backup/
+*.db
+*.sqlite3
+mlruns/
+
+# Temporaires Spark / Hadoop / Airflow / OS
+spark-warehouse/
+derby.log
+logs/
+.DS_Store
+Thumbs.db
